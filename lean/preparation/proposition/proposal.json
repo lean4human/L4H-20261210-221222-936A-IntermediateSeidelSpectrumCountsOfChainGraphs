@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a connected chain graph \\(G\\) with \\(2k\\) runs in its binary representation such that",
+      "id": "existential-connected-chain-graph",
+      "lean_fragment": "∃ (k : ℕ) (s t : Fin k → ℕ),\n      1 ≤ k ∧ (∀ i, 1 ≤ s i) ∧ (∀ i, 1 ≤ t i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take an integer \\(k\\ge 1\\) and positive integers \\(s_1,\\ldots,s_k,t_1,\\ldots,t_k\\). The \\(n=\\sum_{i=1}^k(s_i+t_i)\\) vertices are the positions in the binary word \\(0^{s_1}1^{t_1}\\cdots 0^{s_k}1^{t_k}\\).",
+      "id": "positive-runs-and-order",
+      "lean_fragment": "1 ≤ k ∧ (∀ i, 1 ≤ s i) ∧ (∀ i, 1 ≤ t i) ∧\n        let word := (List.ofFn fun i : Fin k =>\n          List.replicate (s i) false ++ List.replicate (t i) true).flatten",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex in zero-run \\(i\\) is adjacent to a vertex in one-run \\(j\\) exactly when \\(i\\le j\\). These are all the edges.",
+      "id": "chain-adjacency",
+      "lean_fragment": "let adjacent (u v : Fin word.length) : Prop :=\n          (u < v ∧ word.get u = false ∧ word.get v = true) ∨\n          (v < u ∧ word.get v = false ∧ word.get u = true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the adjacency matrix \\(A\\) of \\(G\\), set \\(S=J_n-I_n-2A\\), where \\(J_n\\) is the all-ones matrix and \\(I_n\\) is the identity matrix.",
+      "id": "seidel-matrix",
+      "lean_fragment": "let S : Matrix (Fin word.length) (Fin word.length) ℝ :=\n          Matrix.of fun u v =>\n            if u = v then 0 else if adjacent u v then -1 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\nm(G)=\\left|\\left\\{\\lambda\\in\\mathbb{R}\\,\\middle|\\,\\det(\\lambda I_n-S)=0\\right\\}\\right|.\n\\]",
+      "id": "distinct-seidel-root-count",
+      "lean_fragment": "let S : Matrix (Fin word.length) (Fin word.length) ℝ :=\n          Matrix.of fun u v =>\n            if u = v then 0 else if adjacent u v then -1 else 1\n        let m : ℕ := S.charpoly.roots.toFinset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a connected chain graph \\(G\\) with \\(2k\\) runs in its binary representation such that\n\\[\nk+1<m(G)<2k,\n\\]\nwhere \\(m(G)\\) is the number of distinct eigenvalues of the Seidel matrix of \\(G\\)?",
+      "id": "strict-intermediate-count",
+      "lean_fragment": "let m : ℕ := S.charpoly.roots.toFinset.card\n        k + 1 < m ∧ m < 2 * k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-387296975b0b8ede072c4476dba4c2e290d7a975",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether any admissible choice of positive run lengths yields a connected chain graph whose number of distinct real Seidel characteristic roots lies strictly between the two bounds.",
+      "credit": "Santanu Mandal, Ranjit Mehatari, and Kinkar Chandra Das posed Problem 2.9 in the first arXiv version of their 2022 paper. They established the two bounds in Corollary 2.7 and exhibited graphs attaining them in Remark 2.8.",
+      "motivation": "The number of distinct Seidel eigenvalues lies between one more than the number of run pairs and twice that number. Examples attain both bounds. The question asks whether a count strictly between them occurs.",
+      "statement": "Does there exist a connected chain graph \\(G\\) with \\(2k\\) runs in its binary representation such that\n\\[\nk+1<m(G)<2k,\n\\]\nwhere \\(m(G)\\) is the number of distinct eigenvalues of the Seidel matrix of \\(G\\)?",
+      "title": "Intermediate counts of distinct Seidel eigenvalues of chain graphs"
+    },
+    "zh": {
+      "contribution": "形式命题考察所有允许的正整数块长，取所得连通链图的 Seidel 矩阵并对其实特征根去重计数，从而表达是否存在满足两个严格不等式的图。",
+      "credit": "Santanu Mandal、Ranjit Mehatari 和 Kinkar Chandra Das 在其二〇二二年论文的 arXiv 第一版提出问题 2.9。他们在推论 2.7 给出上下界，并在注 2.8 给出达到两界的图。",
+      "motivation": "不同 Seidel 特征值的个数下界为连续块对数加一，上界为连续块对数的两倍。原文给出了达到两界的例子，并追问能否严格落在两界之间。",
+      "statement": "是否存在连通链图 \\(G\\)，其二进制表示有 \\(2k\\) 个由相同数字组成的极大连续块，且\n\\[\nk+1<m(G)<2k,\n\\]\n其中 \\(m(G)\\) 是 \\(G\\) 的 Seidel 矩阵的不同特征值个数？",
+      "title": "链图中不同 Seidel 特征值的个数能否介于两界之间"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221222-936A-IntermediateSeidelSpectrumCountsOfChainGraphs",
+  "review_scope": {
+    "boundary_cases": "The graph domain includes unit lengths and a single pair. For one or two pairs no integer meets the strict interval, and all endpoint examples fail at least one strict inequality.",
+    "correspondence": {
+      "conclusion": "Existence requires the same graph and count for both strict inequalities, with lower bound one more than the pair count and upper bound twice that count.",
+      "correspondence": "The target uses finite arrays for run lengths, symmetric adjacency on word positions, and the cardinality of the set of real characteristic roots of the entrywise Seidel matrix.",
+      "definitions": "Pages 2 and 4 give the binary creation rule and run partition, page 2 defines the full Seidel matrix, and Corollary 2.7 on page 8 identifies the distinct-eigenvalue count.",
+      "hypotheses": "There is a positive integer number of run pairs and each zero-run and one-run length is a positive integer. The connected chain graph is encoded by the resulting word.",
+      "reviewer": "site-review-Dp2oIDd_bBEVPn6qirqgeM_fgasjtlEE17E_vZKZUBw",
+      "scope": "The target gives the affirmative proposition for the exact numbered existence question. Its negation describes nonexistence across all admissible pair counts and lengths.",
+      "source_statement": "Section 2.2, Problem 2.9 on page 9 of arXiv version one asks whether a connected chain graph attains a distinct Seidel eigenvalue count strictly between the two bounds."
+    },
+    "dependencies": "Binary creation and the matrix signs follow the source definitions. Distinctness uses finite-set conversion on Mathlib roots, and the two source bounds motivate the question.",
+    "domains": "Run lengths and the pair count are natural numbers with explicit positivity. Vertices are the finite set of word positions and matrix entries and characteristic roots are real.",
+    "nonvacuity": "Positive run lengths give admissible words for every positive pair count. For three pairs the strict integer interval has an element, while graph realizability remains the question.",
+    "preparer": "site-publication-387296975b0b8ede072c4476dba4c2e290d7a975",
+    "reviewer": "site-review-Dp2oIDd_bBEVPn6qirqgeM_fgasjtlEE17E_vZKZUBw",
+    "source_sha256": "aec9f50ab72ee7b3a33a87b929c95d06cdc952c8d9e46a1fa4b72423c4151383",
+    "target_digest": "9c1f121e080a3ad9c1d13dfbc3d5eb350884e32cc502c606f380483b7f79fe81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Santanu Mandal",
+      "Ranjit Mehatari",
+      "Kinkar Chandra Das"
+    ],
+    "locator": "Section 2.2, Problem 2.9 on page 9, immediately after Remark 2.8 in arXiv:2205.00310v1.",
+    "path": "README.md",
+    "prior_credit": "Mandal, Mehatari, and Das posed Problem 2.9. Their Corollary 2.7 establishes the bounds, and their Remark 2.8 gives examples attaining both bounds.",
+    "revision": "387296975b0b8ede072c4476dba4c2e290d7a975",
+    "sha256": "aec9f50ab72ee7b3a33a87b929c95d06cdc952c8d9e46a1fa4b72423c4151383"
+  },
+  "source_digest": "aec9f50ab72ee7b3a33a87b929c95d06cdc952c8d9e46a1fa4b72423c4151383",
+  "sources": {
+    "README.md": {
+      "sha256": "aec9f50ab72ee7b3a33a87b929c95d06cdc952c8d9e46a1fa4b72423c4151383"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∃ (k : ℕ) (s t : Fin k → ℕ),\n      1 ≤ k ∧ (∀ i, 1 ≤ s i) ∧ (∀ i, 1 ≤ t i) ∧\n        let word := (List.ofFn fun i : Fin k =>\n          List.replicate (s i) false ++ List.replicate (t i) true).flatten\n        let adjacent (u v : Fin word.length) : Prop :=\n          (u < v ∧ word.get u = false ∧ word.get v = true) ∨\n          (v < u ∧ word.get v = false ∧ word.get u = true)\n        let S : Matrix (Fin word.length) (Fin word.length) ℝ :=\n          Matrix.of fun u v =>\n            if u = v then 0 else if adjacent u v then -1 else 1\n        let m : ℕ := S.charpoly.roots.toFinset.card\n        k + 1 < m ∧ m < 2 * k\n",
+    "state": "preparing",
+    "target_digest": "9c1f121e080a3ad9c1d13dfbc3d5eb350884e32cc502c606f380483b7f79fe81"
+  },
+  "target_id": "proposition"
+}
