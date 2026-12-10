@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221222-936A-IntermediateSeidelSpectrumCountsOfChainGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a connected chain graph \\(G\\) with \\(2k\\) runs in its binary representation such that\n\\[\nk+1<m(G)<2k,\n\\]\nwhere \\(m(G)\\) is the number of distinct eigenvalues of the Seidel matrix of \\(G\\)?",
+          "title": "Intermediate counts of distinct Seidel eigenvalues of chain graphs",
+          "value": "Determines whether a connected chain graph can have an intermediate number of distinct Seidel eigenvalues between the two sharp bounds for its run count."
+        },
+        "zh": {
+          "statement": "是否存在连通链图 \\(G\\)，其二进制表示有 \\(2k\\) 个由相同数字组成的极大连续块，且\n\\[\nk+1<m(G)<2k,\n\\]\n其中 \\(m(G)\\) 是 \\(G\\) 的 Seidel 矩阵的不同特征值个数？",
+          "title": "链图中不同 Seidel 特征值的个数能否介于两界之间",
+          "value": "判定连通链图的不同 Seidel 特征值个数能否严格落在由连续块数决定的两个最优界之间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Santanu Mandal",
+          "Ranjit Mehatari",
+          "Kinkar Chandra Das"
+        ],
+        "locator": "Section 2.2, Problem 2.9 on page 9, immediately after Remark 2.8 in arXiv:2205.00310v1.",
+        "path": "README.md",
+        "prior_credit": "Mandal, Mehatari, and Das posed Problem 2.9. Their Corollary 2.7 establishes the bounds, and their Remark 2.8 gives examples attaining both bounds.",
+        "revision": "387296975b0b8ede072c4476dba4c2e290d7a975",
+        "sha256": "aec9f50ab72ee7b3a33a87b929c95d06cdc952c8d9e46a1fa4b72423c4151383"
+      },
+      "state": "preparing",
+      "target_digest": "9c1f121e080a3ad9c1d13dfbc3d5eb350884e32cc502c606f380483b7f79fe81"
+    }
+  }
 }
