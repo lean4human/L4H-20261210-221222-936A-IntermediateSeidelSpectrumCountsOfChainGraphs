@@ -24,6 +24,30 @@
           "value": "判定连通链图的不同 Seidel 特征值个数能否严格落在由连续块数决定的两个最优界之间。"
         }
       },
+      "review": {
+        "boundary_cases": "The graph domain includes unit lengths and a single pair. For one or two pairs no integer meets the strict interval, and all endpoint examples fail at least one strict inequality.",
+        "correspondence": {
+          "conclusion": "Existence requires the same graph and count for both strict inequalities, with lower bound one more than the pair count and upper bound twice that count.",
+          "correspondence": "The target uses finite arrays for run lengths, symmetric adjacency on word positions, and the cardinality of the set of real characteristic roots of the entrywise Seidel matrix.",
+          "definitions": "Pages 2 and 4 give the binary creation rule and run partition, page 2 defines the full Seidel matrix, and Corollary 2.7 on page 8 identifies the distinct-eigenvalue count.",
+          "hypotheses": "There is a positive integer number of run pairs and each zero-run and one-run length is a positive integer. The connected chain graph is encoded by the resulting word.",
+          "reviewer": "site-review-Dp2oIDd_bBEVPn6qirqgeM_fgasjtlEE17E_vZKZUBw",
+          "scope": "The target gives the affirmative proposition for the exact numbered existence question. Its negation describes nonexistence across all admissible pair counts and lengths.",
+          "source_statement": "Section 2.2, Problem 2.9 on page 9 of arXiv version one asks whether a connected chain graph attains a distinct Seidel eigenvalue count strictly between the two bounds."
+        },
+        "dependencies": "Binary creation and the matrix signs follow the source definitions. Distinctness uses finite-set conversion on Mathlib roots, and the two source bounds motivate the question.",
+        "domains": "Run lengths and the pair count are natural numbers with explicit positivity. Vertices are the finite set of word positions and matrix entries and characteristic roots are real.",
+        "evidence": {
+          "audit_sha256": "c9c33e9e2dabbccaa5551786fbb22d7e31fbee1c20425c12e81d28653bccb157",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f08ac48c2c0f3e846a3177ef7271d00a93edc50bceef2d7aa0cd89f9fd3339c"
+        },
+        "nonvacuity": "Positive run lengths give admissible words for every positive pair count. For three pairs the strict integer interval has an element, while graph realizability remains the question.",
+        "preparer": "site-publication-387296975b0b8ede072c4476dba4c2e290d7a975",
+        "reviewer": "site-review-Dp2oIDd_bBEVPn6qirqgeM_fgasjtlEE17E_vZKZUBw",
+        "source_sha256": "aec9f50ab72ee7b3a33a87b929c95d06cdc952c8d9e46a1fa4b72423c4151383",
+        "target_digest": "9c1f121e080a3ad9c1d13dfbc3d5eb350884e32cc502c606f380483b7f79fe81"
+      },
       "source": {
         "authors": [
           "Santanu Mandal",
@@ -36,7 +60,7 @@
         "revision": "387296975b0b8ede072c4476dba4c2e290d7a975",
         "sha256": "aec9f50ab72ee7b3a33a87b929c95d06cdc952c8d9e46a1fa4b72423c4151383"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c1f121e080a3ad9c1d13dfbc3d5eb350884e32cc502c606f380483b7f79fe81"
     }
   }
