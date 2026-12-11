@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source convention starts with a zero and ends with a one. It excludes the empty word and the isolated singleton.",
+      "clause": "existential-connected-chain-graph",
+      "conclusion": "A single encoded graph must satisfy both strict comparisons with respect to its own run count.",
+      "definitions": "Each alternating pair of nonempty runs contributes one zero run and one one run in the binary encoding.",
+      "dependencies": "Section 1 and Section 2.1 give the binary encoding and run count. The target represents a graph by its vertex positions.",
+      "hypotheses": "The pair count is positive, and the positivity conditions apply to every entry of both arrays.",
+      "nonvacuity": "Taking one pair of singleton runs gives an admissible graph and shows the graph domain is inhabited.",
+      "quantifiers": "One choice of the pair count and the two arrays gives one candidate graph for the existential question.",
+      "scope_and_credit": "Problem 2.9 is the existential question posed by Santanu Mandal, Ranjit Mehatari, and Kinkar Chandra Das.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Runs of length one are allowed, and indices in the finite type correspond to the one-based run numbers by shifting by one.",
+      "clause": "positive-runs-and-order",
+      "conclusion": "The length of the word supplies the order of the graph, and the arrays supply exactly twice the pair count in maximal runs.",
+      "definitions": "False and true denote zero and one. The flattened concatenation has length equal to the sum of the run lengths.",
+      "dependencies": "The construction uses finite arrays, list replication and concatenation. Section 1 specifies the corresponding sum and word.",
+      "hypotheses": "Strictly positive lengths guarantee that every designated run is present and that consecutive runs have different bits.",
+      "nonvacuity": "For every positive pair count both arrays can have all entries equal to one, yielding the alternating word of the minimum possible order.",
+      "quantifiers": "The existential choices include all pairs of arrays, with their lengths indexed by the chosen positive pair count.",
+      "scope_and_credit": "The run parameters come from Section 1 of the 2022 paper, and Section 2.1 identifies them with the equitable partition cells.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict order of vertex positions rules out loops. The zero and one positions in the same indexed pair still form edges.",
+      "clause": "chain-adjacency",
+      "conclusion": "The two disjuncts express the same undirected adjacency in both orders, with one zero and one one required.",
+      "definitions": "A zero position is earlier than a one position precisely when its zero-run number is at most the one-run number.",
+      "dependencies": "Section 1 defines the creation rule by joining a newly added one to all earlier zeros. The blocks on page 4 give the same adjacency signs.",
+      "hypotheses": "The word alternates nonempty zero and one runs with the zero run first in each pair.",
+      "nonvacuity": "Every zero is joined to the final one and every one to the initial zero. The initial zero and final one are adjacent, giving connectedness.",
+      "quantifiers": "The rule applies to every ordered pair of vertex positions in each existentially chosen word.",
+      "scope_and_credit": "The clause implements the original authors' connected chain graph convention for the full run-length domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal branch is evaluated first. It gives zero independently of the length of the run containing that vertex.",
+      "clause": "seidel-matrix",
+      "conclusion": "The entrywise construction gives zero on the diagonal, minus one on edges and plus one on other off-diagonal entries.",
+      "definitions": "The all-ones matrix contributes one everywhere, the identity subtracts one on the diagonal, and an edge subtracts two off the diagonal.",
+      "dependencies": "Section 1 gives both the matrix expression and the entrywise definition. Matrix.of directly implements the latter.",
+      "hypotheses": "The adjacency matrix is symmetric with zero diagonal because the creation rule defines a simple undirected graph.",
+      "nonvacuity": "The connected graph from one zero and one one gives a real matrix of order two with minus one in both off-diagonal entries.",
+      "quantifiers": "The formula specifies every entry of the square matrix associated with the chosen word.",
+      "scope_and_credit": "The entry signs agree with the source's definition of the full Seidel matrix on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated root contributes once after conversion to a finite set. Zero would be counted if it were a root.",
+      "clause": "distinct-seidel-root-count",
+      "conclusion": "The roots multiset is converted to a finite set before counting, giving the number of different eigenvalues.",
+      "definitions": "A real number is a characteristic root exactly when subtracting the Seidel matrix from that scalar times the identity gives determinant zero.",
+      "dependencies": "Section 1 notes real eigenvalues, and Corollary 2.7 counts distinct values. The target uses the Mathlib characteristic polynomial and root multiset.",
+      "hypotheses": "The real Seidel matrix is symmetric by construction, so all eigenvalues of the matrix are real.",
+      "nonvacuity": "A characteristic polynomial is monic and hence nonzero, giving a finite root set and a well-defined natural number count.",
+      "quantifiers": "For each choice of word the count ranges over values in the set of real roots of its Seidel characteristic polynomial.",
+      "scope_and_credit": "The source count is for the full Seidel matrix. The authors use the quotient matrix in their argument for the bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Counts at either endpoint fail a strict test. For one or two run pairs the open interval contains no integer.",
+      "clause": "strict-intermediate-count",
+      "conclusion": "The Lean target affirms existence of an intermediate integer count. A disproof must show universal nonexistence over the admissible arrays.",
+      "definitions": "The lower expression is the pair count plus one, and the upper expression is twice the pair count.",
+      "dependencies": "Corollary 2.7 gives the two weak bounds and Remark 2.8 gives endpoint examples. Their statements supply context for Problem 2.9.",
+      "hypotheses": "The encoded graph is connected with exactly the alternating nonempty runs specified in the source.",
+      "nonvacuity": "Three pairs give a numerical interval containing five. The two graphs in Remark 2.8 attain four and six, leaving attainability of five open there.",
+      "quantifiers": "Both strict inequalities are in the scope of the same existential choice of pair count and run lengths.",
+      "scope_and_credit": "The paired strict inequalities are the authors' exact Problem 2.9. The separate Conjecture 4.14 concerns minimization of Seidel energy.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f08ac48c2c0f3e846a3177ef7271d00a93edc50bceef2d7aa0cd89f9fd3339c",
+  "repository": "lean4human/L4H-20261210-221222-936A-IntermediateSeidelSpectrumCountsOfChainGraphs",
+  "reviewer_operation": "site-review-Dp2oIDd_bBEVPn6qirqgeM_fgasjtlEE17E_vZKZUBw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen question reproduces the affirmative existence claim from Problem 2.9 on page 9. The six clauses cover every part of that claim and all definitions and assumptions used to interpret it. The connected chain graph encoding and matrix signs follow page 2, the run indexing follows page 4, and the distinct count follows Corollary 2.7. The quantifier permits every positive run-pair count and all positive run lengths. The final conjunction preserves both strict comparisons. Remark 2.8 supplies endpoints and the numbered question independently asks about intermediate values.",
+  "source_digest": "aec9f50ab72ee7b3a33a87b929c95d06cdc952c8d9e46a1fa4b72423c4151383",
+  "target_id": "proposition"
+}
